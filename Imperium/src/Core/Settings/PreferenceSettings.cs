@@ -1,6 +1,7 @@
 #region
 
 using BepInEx.Configuration;
+using Imperium.Core.Localization;
 using Librarium;
 using Librarium.Binding;
 
@@ -35,6 +36,14 @@ internal class PreferenceSettings(ConfigFile config) : SettingsContainer(config)
         "Preferences.Appearance",
         "Theme",
         "Repo"
+    );
+
+    internal readonly ImpConfig<ImpLanguage> Language = new(
+        config,
+        "Preferences.Appearance",
+        "Language",
+        ImpLanguage.English,
+        ImpLocalization.SetLanguage
     );
 
     internal readonly ImpConfig<bool> AllowClients = new(

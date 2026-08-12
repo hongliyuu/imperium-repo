@@ -4,12 +4,14 @@ using System;
 using System.Linq;
 using BepInEx.Bootstrap;
 using Imperium.Core;
+using Imperium.Core.Localization;
 using Imperium.Interface.Common;
 using Imperium.Types;
 using Imperium.Util;
 using Librarium.Binding;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 #endregion
 
@@ -19,6 +21,7 @@ internal class PreferencesWindow : ImperiumWindow
 {
     private Transform content;
     private TMP_Dropdown launchModeDropdown;
+    private TMP_Dropdown languageDropdown;
 
     protected override void InitWindow()
     {
@@ -140,6 +143,7 @@ internal class PreferencesWindow : ImperiumWindow
 
 
         InitQuickload();
+        InitLanguage();
         InitThemes();
 
         ImpButton.Bind("Buttons/FactoryReset", content, Imperium.Settings.FactoryReset, theme: theme);
@@ -182,6 +186,41 @@ internal class PreferencesWindow : ImperiumWindow
         );
     }
 
+    private void InitLanguage()
+    {
+        var quickloadBottom = content.Find("Grid/Quickload/QuickloadBottom");
+        var languageTemplate = quickloadBottom.Find("LaunchMode");
+        var language = Instantiate(languageTemplate.gameObject, quickloadBottom);
+        language.name = "Language";
+
+        var templateRect = languageTemplate.GetComponent<RectTransform>();
+        var rectTransform = language.GetComponent<RectTransform>();
+        rectTransform.anchorMin = templateRect.anchorMin;
+        rectTransform.anchorMax = templateRect.anchorMax;
+        rectTransform.pivot = templateRect.pivot;
+        rectTransform.sizeDelta = templateRect.sizeDelta;
+        rectTransform.anchoredPosition = templateRect.anchoredPosition + new Vector2(185, 0);
+
+        languageDropdown = language.transform.Find("Dropdown").GetComponent<TMP_Dropdown>();
+        languageDropdown.interactable = true;
+        RestoreDropdownInteractable(language.transform);
+        languageDropdown.onValueChanged.RemoveAllListeners();
+        ImpLocalize.Text(language.transform, "Title", Loc.Preferences.LanguageTitle);
+        ImpLocalizedDropdown.BindLanguage(languageDropdown, Imperium.Settings.Preferences.Language);
+    }
+
+    private static void RestoreDropdownInteractable(Transform parent)
+    {
+        var title = parent.Find("Title")?.GetComponent<TMP_Text>();
+        if (title) ImpUtils.Interface.ToggleTextActive(title, true);
+
+        var label = parent.Find("Dropdown/Label")?.GetComponent<TMP_Text>();
+        if (label) ImpUtils.Interface.ToggleTextActive(label, true);
+
+        var arrow = parent.Find("Dropdown/Arrow")?.GetComponent<Image>();
+        if (arrow) ImpUtils.Interface.ToggleImageActive(arrow, true);
+    }
+
     private void InitThemes()
     {
         var themeContainer = content.Find("Appearance");
@@ -208,17 +247,8 @@ internal class PreferencesWindow : ImperiumWindow
             new StyleOverride("Appearance", Variant.DARKER)
         );
 
-        // Launch mode dropdown
-        ImpThemeManager.Style(
-            updatedTheme,
-            launchModeDropdown.transform,
-            new StyleOverride("", Variant.FOREGROUND),
-            new StyleOverride("Arrow", Variant.FOREGROUND),
-            new StyleOverride("Template", Variant.DARKER),
-            new StyleOverride("Template/Viewport/Content/Item/Background", Variant.DARKER),
-            new StyleOverride("Template/Scrollbar", Variant.DARKEST),
-            new StyleOverride("Template/Scrollbar/SlidingArea/Handle", Variant.LIGHTER)
-        );
+        StyleDropdown(updatedTheme, launchModeDropdown.transform);
+        StyleDropdown(updatedTheme, languageDropdown.transform);
 
         // Theme entries
         var themeContainer = content.Find("Appearance");
@@ -231,5 +261,19 @@ internal class PreferencesWindow : ImperiumWindow
                 new StyleOverride("Hover", Variant.DARKER)
             );
         }
+    }
+
+    private static void StyleDropdown(ImpTheme updatedTheme, Transform dropdown)
+    {
+        ImpThemeManager.Style(
+            updatedTheme,
+            dropdown,
+            new StyleOverride("", Variant.FOREGROUND),
+            new StyleOverride("Arrow", Variant.FOREGROUND),
+            new StyleOverride("Template", Variant.DARKER),
+            new StyleOverride("Template/Viewport/Content/Item/Background", Variant.DARKER),
+            new StyleOverride("Template/Scrollbar", Variant.DARKEST),
+            new StyleOverride("Template/Scrollbar/SlidingArea/Handle", Variant.LIGHTER)
+        );
     }
 }

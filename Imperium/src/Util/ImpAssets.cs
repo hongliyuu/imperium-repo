@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using TMPro;
 using UnityEngine;
 
 #endregion
@@ -105,6 +106,8 @@ internal static class ImpAssets
     internal static AudioClip ButtonClick;
     internal static AudioClip OpenClick;
 
+    internal static TMP_FontAsset ChineseFont;
+
     internal static AssetBundle ImperiumAssets;
 
     internal static bool Load()
@@ -202,9 +205,68 @@ internal static class ImpAssets
             LoadAsset(ImperiumAssets, "Audio/OpenClick.ogg", out OpenClick)
         ];
 
+        LoadChineseFont();
+
         Imperium.IO.LogBlock(logBuffer, "Imperium Resource Loader");
 
         return loadResults.All(result => result);
+    }
+
+    internal static TMP_FontAsset GetChineseFont()
+    {
+        if (ChineseFont) return ChineseFont;
+
+        ChineseFont = ResolveLoadedChineseFont();
+        return ChineseFont;
+    }
+
+    private static void LoadChineseFont()
+    {
+        ChineseFont = LoadBundledChineseFont() ?? ResolveLoadedChineseFont();
+        logBuffer.Add(ChineseFont ? $"Chinese font {ChineseFont.name}: Success" : "Chinese font: Missing");
+    }
+
+    private static TMP_FontAsset LoadBundledChineseFont()
+    {
+        var fontsPath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "Fonts");
+        if (!Directory.Exists(fontsPath)) return null;
+
+        var fontFiles = new[]
+            {
+                Path.Combine(fontsPath, "notosanssc.asset"),
+                Path.Combine(fontsPath, "chinese_tmp_font.asset")
+            }
+            .Concat(Directory.GetFiles(fontsPath, "*.asset"))
+            .Distinct();
+
+        foreach (var fontFile in fontFiles)
+        {
+            if (!File.Exists(fontFile)) continue;
+
+            var assetBundle = AssetBundle.LoadFromFile(fontFile);
+            if (!assetBundle) continue;
+
+            var fontAsset = assetBundle.LoadAllAssets<TMP_FontAsset>().FirstOrDefault();
+            if (fontAsset) return fontAsset;
+        }
+
+        return null;
+    }
+
+    private static TMP_FontAsset ResolveLoadedChineseFont()
+    {
+        var settingsFont = TMP_Settings.fallbackFontAssets?.FirstOrDefault(IsChineseFontAsset);
+        if (settingsFont) return settingsFont;
+
+        return Resources.FindObjectsOfTypeAll<TMP_FontAsset>().FirstOrDefault(IsChineseFontAsset);
+    }
+
+    private static bool IsChineseFontAsset(TMP_FontAsset fontAsset)
+    {
+        if (!fontAsset) return false;
+
+        var fontName = fontAsset.name.ToLowerInvariant();
+        return fontName.Contains("notosanssc") || fontName.Contains("noto sans sc") || fontName.Contains("chinese");
     }
 
     private static readonly Dictionary<string, Sprite> spriteCache = new();
@@ -238,7 +300,7 @@ internal static class ImpAssets
 
     private static List<string> logBuffer = [];
 
-    private static bool LoadAsset<T>(AssetBundle assets, string path, out T loadedObject) where T : Object
+    private static bool LoadAsset<T>(AssetBundle assets, string path, out T loadedObject) where T : UnityEngine.Object
     {
         loadedObject = assets.LoadAsset<T>($"Assets/Imperium/{path}");
         if (!loadedObject)
