@@ -49,24 +49,24 @@ ImpBinding<ImpLanguage>  // 静态单例，Preferences 切换时 Set
 ```csharp
 internal static class ImpLanguage
 {
-    // key = 英文原文，value = 中文译文；未命中回退 key 本身
-    internal static string Translate(string english);
+    // 代码文本层：短 key 查询，未命中回退英文表 → 再回退 key
+    internal static string Get(string key);
 
     // 语言切换触发：遍历所有已注册文本并刷新
     internal static void RefreshAllTexts();
 }
 ```
 
-- **key 约定**：以英文原文为 key（免维护独立 key 体系，未翻译自动回退英文）
-- **字典**：内置 `Dictionary<string, string>`（中英映射），随版本维护
+- **key 约定（代码文本层）**：短 key 按模块分层命名，如 `player.invisibility.desc`、`objectExplorer.despawnEnemy`
+- **字典**：内置 `Dictionary<string, LocEntry>`，`LocEntry { string en; string zh; }`
+  - `en` 存英文原文（fallback + 供 prefab 层反查）
+  - `zh` 存中文译文（空则回退英文）
+  - 语言表加载时构建 `原文 → 短 key` 反向索引，供 prefab 覆盖层使用
 
 ### 3.3 Prefab 文本覆盖层（关键）
 
 ```
-语言切换 / 窗口打开时：
-1. 遍历目标 UI 根节点下所有 TMP_Text / Text
-2. 对每个组件记录"原始英文"（一次性，存入 TextRef 缓存，防止重复替换）
-3. 按当前语言写回：英文 → 原文；中文 → 字典译文
+Prefab 文本（英文原文）→ 原文→短key 索引 → 当前语言文本（en/zh）
 ```
 
 - 缓存结构：`Dictionary<Text, string originalText>`（组件 → 原始英文）
@@ -121,8 +121,8 @@ Description = ImpLanguage.Translate("Makes the local player invisible to entitie
 
 ## 7. 规范与约定
 
-1. **新增 UI 文本一律走 `ImpLanguage.Translate`**，禁止硬编码英文 UI 文本
-2. 字典 key = 英文原文；新增译文按原文追加
+1. **新增 UI 文本一律走 `ImpLanguage.Get(短 key)`**，禁止硬编码英文 UI 文本
+2. 短 key 命名规范：`模块.控件.字段`（如 `player.invisibility.title` / `.desc`），小写点分
 3. 中文为翻译层，英文为基准；翻译缺失回退英文（不阻塞 UI）
 4. 语言切换即时刷新；刷新仅替换已缓存原文的组件（防重复翻译）
 5. 控制台命令标识、游戏实体名等"保留英文"项不进入字典
