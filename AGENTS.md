@@ -17,7 +17,7 @@
 ### Git 安全
 - 不修改 git config（user.name/user.email 等）
 - 不执行强制操作（`push --force`、`reset --hard`、`checkout .`、`clean -f`），除非用户明确要求
-- 不 push，除非用户明确要求
+- **不自动提交（commit）、不 push**：任何 `git add` / `commit` / `push` 前，先向用户展示改动清单并等待明确确认
 - 添加文件按需指定，禁止无差别 `git add -A`
 - 提交前检查 `git status` / `git diff`，不误提交 secrets、构建产物
 
@@ -25,6 +25,7 @@
 - 修改代码前先读取目标文件
 - 最小改动，不做超出任务范围的修改
 - 复杂任务分阶段执行，每阶段完成向用户确认后再继续
+- git 写操作（add / commit / push）必须先经用户确认
 
 ## 项目规范
 
