@@ -45,7 +45,7 @@ internal class PortalWindow : ImperiumWindow
         ImpButton.Bind(
             "DocsButton",
             placeholder.transform,
-            onClick: () => Application.OpenURL("https://giosuel.github.io/imperium-repo/api/portal.html"),
+            onClick: () => Application.OpenURL("https://hongliyuu.github.io/imperium-repo/api/portal.html"),
             theme: theme
         );
 

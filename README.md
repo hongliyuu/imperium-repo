@@ -1,4 +1,4 @@
-![Imperium Logo](https://raw.githubusercontent.com/giosuel/imperium-repo/refs/heads/main/assets/imperium-repo_full_alpha.png)
+![Imperium Logo](https://raw.githubusercontent.com/hongliyuu/imperium-repo/refs/heads/main/assets/imperium-repo_full_alpha.png)
 
 # Imperium Repo
 
@@ -6,7 +6,7 @@ A powerful all-in-one debugging and admin tool to test and explore game mechanic
 
 This is the official R.E.P.O. port of the original [Imperium for Lethal Company](https://github.com/giosuel/imperium).
 
-![Imperium UI](https://raw.githubusercontent.com/giosuel/imperium-repo/refs/heads/development/assets/screenshots/imperium.png)
+![Imperium UI](https://raw.githubusercontent.com/hongliyuu/imperium-repo/refs/heads/development/assets/screenshots/imperium.png)
 
 > [!IMPORTANT]
 > The Imperium mods were made with the intent to be tools to debug and explore game functionalities and provide more insight into the mechanics behind R.E.P.O. and Lethal Company.
@@ -45,11 +45,11 @@ This is the official R.E.P.O. port of the original [Imperium for Lethal Company]
 
 ## ❓ How to use?
 
-Please refer to the [Imperium Repo Wiki](https://giosuel.github.io/imperium-repo/) for documentation and guides.
+Please refer to the [Imperium Repo Wiki](https://hongliyuu.github.io/imperium-repo/) for documentation and guides.
 
 ## 🪲 Bug Reports and Feature Requests
 
-Feel free to submit bug reports or feature requests asissues on Imperium's [Github](https://github.com/giosuel/imperium-repo/issues) page. Please include your BepInEx log file or an excerpt to make my life easier.
+Feel free to submit bug reports or feature requests asissues on Imperium's [Github](https://github.com/hongliyuu/imperium-repo/issues) page. Please include your BepInEx log file or an excerpt to make my life easier.
 
 ## 🙏 Credits
 

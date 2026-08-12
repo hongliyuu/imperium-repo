@@ -2,7 +2,7 @@
 
 The event log is a database of events that can be fired by the game or any mod using it.
 
-![Event Log](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/event-log.png?raw=true)
+![Event Log](https://github.com/hongliyuu/imperium-repo/blob/development/assets/screenshots/event-log.png?raw=true)
 
 ## Usage Guide
 The following example adds a new log to the event log.
@@ -69,7 +69,7 @@ private static void EnemyParentPatch
 
 This will look something like this in the game.
 
-![Event Log Example](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/event-log_example.png?raw=true)
+![Event Log Example](https://github.com/hongliyuu/imperium-repo/blob/development/assets/screenshots/event-log_example.png?raw=true)
 
 
 ### Event Types

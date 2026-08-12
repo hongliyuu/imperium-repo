@@ -1,6 +1,6 @@
 # Insights
 
-![Insights](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/insights.png?raw=true)
+![Insights](https://github.com/hongliyuu/imperium-repo/blob/development/assets/screenshots/insights.png?raw=true)
 
 Imperium insights expose properties and fields of a specific type of `Component` in the insight window when activated.
 

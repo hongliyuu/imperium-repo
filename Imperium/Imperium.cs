@@ -1,4 +1,4 @@
-﻿#region
+#region
 
 using BepInEx;
 using BepInEx.Configuration;
@@ -28,7 +28,7 @@ using ImpSettings = Imperium.Core.ImpSettings;
 namespace Imperium;
 
 [BepInDependency("com.rune580.reposteamnetworking")]
-[BepInDependency("giosuel.Librarium")]
+[BepInDependency("hongliyuu.Librarium")]
 [BepInDependency("com.sinai.universelib", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInDependency("com.sinai.unityexplorer", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInPlugin(LCMPluginInfo.PLUGIN_GUID, LCMPluginInfo.PLUGIN_NAME, LCMPluginInfo.PLUGIN_VERSION)]

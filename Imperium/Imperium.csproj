@@ -1,10 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <Title>Imperium REPO</Title>
-        <Authors>giosuel</Authors>
+        <Authors>hongliyuu</Authors>
         <Product>Imperium Repo</Product>
         <PackageId>ImperiumRepo</PackageId>
-        <AssemblyName>giosuel.Imperium</AssemblyName>
+        <AssemblyName>hongliyuu.Imperium</AssemblyName>
         <Description>A powerful all-in-one debugging and admin tool to test and explore game mechanics and functionality in R.E.P.O.</Description>
         <RootNamespace>Imperium</RootNamespace>
 
@@ -12,13 +12,13 @@
         <LangVersion>latest</LangVersion>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
-        <PackageProjectUrl>https://github.com/giosuel/imperium-repo</PackageProjectUrl>
+        <PackageProjectUrl>https://github.com/hongliyuu/imperium-repo</PackageProjectUrl>
         <PackageIcon>assets/icon_256x256.png</PackageIcon>
         <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageTags>repo;bepinex;harmony;debug;mod;unity</PackageTags>
 
-        <RepositoryUrl>https://github.com/giosuel/imperium-repo</RepositoryUrl>
+        <RepositoryUrl>https://github.com/hongliyuu/imperium-repo</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
     </PropertyGroup>
 

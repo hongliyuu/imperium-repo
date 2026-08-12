@@ -11,7 +11,7 @@ The Imperium API provides debugging tools and visualizers for mod developers to 
 - **[World API (WIP)](world.md)**  
   Tools to spawn and otherwise interact with game objects such as enemies or valuables.
 
-To complement your debugging experience with Imperium, it is recommended to use the tools available in [Librarium](https://github.com/giosuel/librarium), a library that contains core utility that Imperium is using. For more information, please refer to librarium's code documentation.
+To complement your debugging experience with Imperium, it is recommended to use the tools available in [Librarium](https://github.com/hongliyuu/librarium), a library that contains core utility that Imperium is using. For more information, please refer to librarium's code documentation.
 
 ## Quick Start
 
@@ -78,7 +78,7 @@ All bindings implement the `IBinding<T>` interface that defines the basic functi
 | `ImpImmutableBinding<T>`                              | Librarium | A binding that is read-only. Mainly used to expose an existing binding for the Imperium API without enabling API users to change its value.                                                               |
 | `ImpNetworkBinding<T>`                                | Imperium  | A binding that is synchronized across the network for all clients in the lobby. This binding only works in the context of Imperium and requires an instance of `Imperium.ImpNetworking` to work properly. |
 
-For more information on how to use the bindings, please refer to the code documentations of [Librarium](https://github.com/giosuel/librarium/tree/main/Librarium/src/Binding) and [Imperium](https://github.com/giosuel/imperium-repo/tree/main/Imperium/src).
+For more information on how to use the bindings, please refer to the code documentations of [Librarium](https://github.com/hongliyuu/librarium/tree/main/Librarium/src/Binding) and [Imperium](https://github.com/hongliyuu/imperium-repo/tree/main/Imperium/src).
 
 ### API Availability
 
@@ -89,4 +89,4 @@ Imperium is **launched** as soon as the main menu is loaded for the first time a
 !!! tip
     The binding `Imperium.API.State.IsImperiumEnabled` indicates whether Imperium has been enabled, and by extension is ready to serve API calls.
 
-![Imperium Startup Routine](https://github.com/giosuel/imperium-repo/blob/development/assets/startup.png?raw=true)
+![Imperium Startup Routine](https://github.com/hongliyuu/imperium-repo/blob/development/assets/startup.png?raw=true)

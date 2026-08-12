@@ -3,9 +3,9 @@ hide:
   - navigation
 ---
 
-![Imperium Logo](https://github.com/giosuel/imperium-repo/blob/development/assets/imperium-repo_full_alpha.png?raw=true)
+![Imperium Logo](https://github.com/hongliyuu/imperium-repo/blob/development/assets/imperium-repo_full_alpha.png?raw=true)
 
-![stars](https://img.shields.io/github/stars/giosuel/imperium-repo?style=for-the-badge&color=609e9f)
+![stars](https://img.shields.io/github/stars/hongliyuu/imperium-repo?style=for-the-badge&color=609e9f)
 ![planets](https://img.shields.io/badge/planets-420-purple?style=for-the-badge&color=609e9f)
 ![planets](https://img.shields.io/badge/moons-69k-purple?style=for-the-badge&color=609e9f)
 ---
@@ -16,7 +16,7 @@ Imperium Repo is a powerful and highly performant all-in-one debugging tool to t
 
 This is the official R.E.P.O. port of the original [Imperium for Lethal Company](https://github.com/giosuel/imperium).
 
-![Imperium UI](https://github.com/giosuel/imperium-repo/blob/development/assets/screenshots/imperium.png?raw=true)
+![Imperium UI](https://github.com/hongliyuu/imperium-repo/blob/development/assets/screenshots/imperium.png?raw=true)
 
 !!! tip "Disclaimer"
     The Imperium mods were made with the intent to be tools to debug and explore game functionalities and provide more insight into the mechanics behind R.E.P.O. and Lethal Company.
@@ -52,7 +52,7 @@ This is the official R.E.P.O. port of the original [Imperium for Lethal Company]
 
 ## 🪲 Bug Reports and Feature Requests
 
-Feel free to submit bug reports or feature requests asissues on Imperium's [Github](https://github.com/giosuel/imperium-repo/issues) page. Please include your BepInEx log file or an excerpt to make my life easier.
+Feel free to submit bug reports or feature requests asissues on Imperium's [Github](https://github.com/hongliyuu/imperium-repo/issues) page. Please include your BepInEx log file or an excerpt to make my life easier.
 
 ## 🙏 Credits
 
