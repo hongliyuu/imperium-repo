@@ -9,6 +9,7 @@ using Imperium.Console.Registries;
 using Imperium.Core;
 using Imperium.Core.EventLogging;
 using Imperium.Core.Input;
+using Imperium.Core.Localization;
 using Imperium.Core.Lifecycle;
 using Imperium.Core.Portal;
 using Imperium.Core.Scripts;
@@ -127,6 +128,7 @@ public class Imperium : BaseUnityPlugin
         IsImperiumEnabled = new ImpBinaryBinding(false);
 
         Settings = new ImpSettings(Config);
+        ImpLocalization.SetLanguage(Settings.Preferences.Language.Value);
         IsLevelLoaded.OnUpdate += OnLevelLoaded;
 
         IO = new ImpOutput(Log);
