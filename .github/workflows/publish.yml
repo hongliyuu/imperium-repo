@@ -24,7 +24,7 @@ jobs:
 
       - name: Restore
         run: |
-          dotnet restore --locked-mode
+          dotnet restore
           dotnet tool restore
 
       - name: Build
